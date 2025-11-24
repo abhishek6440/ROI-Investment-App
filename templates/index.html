@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ROI App</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 20px; background-color: #f0f2f5; }
+        .container { display: flex; flex-wrap: wrap; justify-content: center; }
+        .box { 
+            background: white; 
+            border: 1px solid #ccc; 
+            padding: 30px; 
+            margin: 20px; 
+            width: 300px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+        }
+        input { padding: 10px; margin: 10px 0; width: 90%; border: 1px solid #ddd; border-radius: 5px; }
+        button { padding: 10px 20px; color: white; border: none; cursor: pointer; width: 100%; border-radius: 5px; font-size: 16px; }
+        .btn-login { background-color: #28a745; }
+        .btn-reg { background-color: #007bff; }
+        h2 { color: #333; }
+    </style>
+</head>
+<body>
+    <h1 style="color: #444;">ROI Investment App 💰</h1>
+
+    <div class="container">
+        <div class="box">
+            <h2>Login</h2>
+            <form action="/login" method="POST">
+                <input type="text" name="username" placeholder="Username" required> <br>
+                <input type="password" name="password" placeholder="Password" required> <br>
+                <button type="submit" class="btn-login">Login</button>
+            </form>
+        </div>
+
+        <div class="box">
+            <h2>New User? Register</h2>
+            <form action="/register" method="POST">
+                <input type="text" name="username" placeholder="New Username" required> <br>
+                <input type="password" name="password" placeholder="New Password" required> <br>
+                
+                <input type="text" name="ref_code" placeholder="Referral Code (Optional)"> <br>
+                
+                <button type="submit" class="btn-reg">Sign Up</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

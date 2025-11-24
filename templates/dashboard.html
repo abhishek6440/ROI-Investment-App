@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f4; text-align: center; }
+        .navbar { background: #333; color: white; padding: 15px; display: flex; justify-content: space-between; }
+        .container { display: flex; flex-wrap: wrap; justify-content: center; }
+        .card { background: white; padding: 20px; margin: 15px; width: 300px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        input, select { padding: 8px; width: 70%; margin: 5px; }
+        button { padding: 10px; color: white; border: none; cursor: pointer; width: 100%; margin-top: 10px; border-radius: 5px; }
+        .btn-green { background: green; }
+        .btn-blue { background: blue; }
+        .btn-red { background: #d9534f; font-weight: bold; } /* Red Button Style */
+        .balance { color: green; font-size: 24px; font-weight: bold; }
+        hr { border: 0; border-top: 1px solid #eee; }
+        ul { text-align: left; padding-left: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <h1>ROI App 🚀</h1>
+        <a href="/logout" style="color:white;">Logout</a>
+    </div>
+
+    <h1>Welcome, {{ user.username }}!</h1>
+
+    <div class="container">
+        
+        <div class="card">
+            <h3>💰 Wallet Balance</h3>
+            <p class="balance">₹ {{ user.balance }}</p>
+            <form action="/add_money" method="POST">
+                <input type="number" name="amount" placeholder="Enter Amount" required>
+                <button type="submit" class="btn-blue">Add Fake Money ➕</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>📈 Invest Now (5% Daily)</h3>
+            <form action="/invest" method="POST">
+                <select name="amount">
+                    <option value="1000">Plan A: ₹1000</option>
+                    <option value="5000">Plan B: ₹5000</option>
+                    <option value="10000">Plan C: ₹10000</option>
+                </select>
+                <button type="submit" class="btn-green">Buy Plan Now</button>
+            </form>
+        </div>
+
+        <div class="card" style="border: 2px solid red;">
+            <h3 style="color:red;">⚡ Admin Zone</h3>
+            <p>Click to give Daily Income to everyone</p>
+            <a href="/trigger_roi">
+                <button class="btn-red">💰 Distribute ROI 💰</button>
+            </a>
+        </div>
+
+        <div class="card">
+            <h3>📜 Active Plans</h3>
+            {% if investments %}
+                <ul>
+                    {% for inv in investments %}
+                        <li>Invested: <b>₹{{ inv.amount }}</b> <br> Daily Income: <b>₹{{ inv.daily_roi }}</b></li>
+                        <hr>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No active plans yet.</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+</body>
+</html>
